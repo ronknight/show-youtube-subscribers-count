@@ -1,10 +1,10 @@
 # YoutubeSubscriberCount Plugin/Widget for Wordpress
 Contributors: myndsyn, Ronknight
 Tags: youtube, counter, subscriber
-Requires at least: 3.0.1
-Tested up to: 5.2.4
-Requires PHP: 5.2.4
-Stable tag: 2.0
+Requires at least: 5.0
+Tested up to: 7.0
+Requires PHP: 7.4
+Stable tag: 3.1.1
 
 # YoutubeSubscriberCount Plugin/Widget for Wordpress
 
@@ -40,6 +40,28 @@ Fifth, edit widget and change widget settings and save.
 ## Changelog ##
 
 Project maintained on github at [ronknight/show-youtube-subscribers-count](https://github.com/ronknight/show-youtube-subscribers-count).
+
+### 3.1.1 ###
+
+* Fix: "Tested up to" now lists only the major WordPress version (7.0)
+
+* Docs: disclose the external YouTube/Google platform.js service in readme.txt
+
+* I18n: text domain corrected to match the plugin slug (show-youtube-subscribers-count)
+
+* Security: escape the filtered widget title with esc_html() before output
+
+* Fix: renamed the generic "google" script handle to the prefixed "ytsub-youtube-platform"
+
+### 3.1.0 ###
+
+* Security: escape widget output (channel, layout, theme, count) with esc_attr() to prevent stored XSS via widget settings
+
+* Fix: enqueue js/main.js as a script instead of a stylesheet
+
+* Fix: correct asset URL resolution so css/js load from the plugin root
+
+* Update: tested up to WordPress 7.0.2
 
 ### 2.0.0 ###
 
