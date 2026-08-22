@@ -1,7 +1,7 @@
 # YoutubeSubscriberCount Plugin/Widget for Wordpress
 Contributors: myndsyn, Ronknight
 Tags: youtube, subscribe button, subscriber count, block, social
-Requires at least: 5.8
+Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 3.3.0
@@ -90,6 +90,8 @@ Project maintained on github at [ronknight/show-youtube-subscribers-count](https
 * Privacy: Google's platform.js is loaded only on pages that display a subscribe button, instead of on every front-end page
 
 * Remove: an empty stylesheet and a placeholder script that were enqueued on every front-end page
+
+* Update: requires WordPress 6.3, for the block's apiVersion 3 and iframe editor compatibility
 
 ### 3.1.1 ###
 

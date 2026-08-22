@@ -1,7 +1,7 @@
 === YT Sub Counter ===
 Contributors: myndsyn, ronknight
 Tags: youtube, subscribe button, subscriber count, block, social
-Requires at least: 5.8
+Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 3.3.0
@@ -84,6 +84,7 @@ The script is required for the subscribe button to work, so there is no setting 
 1. The subscribe button with its live subscriber count on the front end.
 2. Site-wide defaults under Settings > YT Sub Counter.
 3. The "YouTube Subscribe" block in the editor, with every option set to "Use site default".
+4. The block in a Row alongside the Social Icons block, as one more social button.
 
 == Changelog ==
 
@@ -98,6 +99,7 @@ The script is required for the subscribe button to work, so there is no setting 
 * Privacy: Google's platform.js is now loaded only on pages that actually display a subscribe button, instead of on every front-end page.
 * Remove: an empty stylesheet and a placeholder script that were enqueued on every front-end page.
 * Docs: describe when platform.js is loaded, and correct the screenshot list.
+* Update: requires WordPress 6.3, for the block's apiVersion 3 and iframe editor compatibility.
 * Update: tested up to WordPress 7.1.
 
 = 3.1.1 =

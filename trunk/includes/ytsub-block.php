@@ -18,9 +18,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * and shortcode keep working there.
  */
 function ytsub_register_block() {
-    // Defensive: the plugin requires WP 5.8, well past the 5.5 that added
-    // block.json registration, but a site forced onto something older should
-    // degrade to the shortcode and widget rather than fatal.
+    // Defensive: the plugin requires WP 6.3 for the block's apiVersion 3,
+    // well past the 5.5 that added block.json registration, but a site forced
+    // onto something older should degrade to the shortcode and widget rather
+    // than fatal.
     if ( ! function_exists( 'register_block_type_from_metadata' ) ) {
         return;
     }
