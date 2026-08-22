@@ -18,8 +18,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * and shortcode keep working there.
  */
 function ytsub_register_block() {
-    // Registering from a block.json directory needs WP 5.5. The plugin still
-    // supports 5.0, where the shortcode and widget carry on without a block.
+    // Defensive: the plugin requires WP 5.8, well past the 5.5 that added
+    // block.json registration, but a site forced onto something older should
+    // degrade to the shortcode and widget rather than fatal.
     if ( ! function_exists( 'register_block_type_from_metadata' ) ) {
         return;
     }

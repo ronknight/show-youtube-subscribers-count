@@ -1,10 +1,10 @@
 === YT Sub Counter ===
 Contributors: myndsyn, ronknight
 Tags: youtube, subscribe button, subscriber count, block, social
-Requires at least: 5.0
+Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.2.1
+Stable tag: 3.3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,7 +38,7 @@ The "Youtube Subscribers" widget is still included and existing widgets keep wor
 
 = Nothing is displayed =
 
-Check that a Channel ID is set under Settings > YT Sub Counter, or directly on the shortcode or widget. The button is not rendered when no channel is configured.
+Check that a Channel ID is set under Settings > YT Sub Counter, or directly on the block, shortcode or widget. The button is not rendered when no channel is configured.
 
 = The button shows an error =
 
@@ -68,7 +68,7 @@ Yes. Set the channel on the shortcode itself, for example `[ytsub channel="UCxxx
 
 This plugin relies on Google's YouTube subscribe button embed to render the live subscriber count and "Subscribe" button. This is a third-party/external service provided by Google.
 
-On front-end pages that display a subscribe button, the plugin enqueues Google's `platform.js` script from `https://apis.google.com/js/platform.js`. Pages with no shortcode or widget on them do not load it. Once loaded, that script (running in the visitor's browser, not on your server) connects to YouTube/Google servers to render the subscribe button and fetch the channel's live subscriber count. As with any embedded third-party script, this transmits the visitor's IP address and standard browser/request data (such as the user agent and referring page) to Google, and may set Google cookies, in accordance with Google's own policies.
+On front-end pages that display a subscribe button, the plugin enqueues Google's `platform.js` script from `https://apis.google.com/js/platform.js`. Pages with no block, shortcode or widget on them do not load it. Once loaded, that script (running in the visitor's browser, not on your server) connects to YouTube/Google servers to render the subscribe button and fetch the channel's live subscriber count. As with any embedded third-party script, this transmits the visitor's IP address and standard browser/request data (such as the user agent and referring page) to Google, and may set Google cookies, in accordance with Google's own policies.
 
 No data is sent to Google from your server, and the plugin itself does not collect, store or transmit any personal data.
 
@@ -77,7 +77,7 @@ This service is provided by Google LLC:
 * Privacy Policy: https://policies.google.com/privacy
 * YouTube Terms of Service: https://www.youtube.com/t/terms
 
-The script is required for the subscribe button to work, so there is no setting to disable it. Removing the shortcode and widget, or deactivating the plugin, stops it from loading.
+The script is required for the subscribe button to work, so there is no setting to disable it. Removing the block, shortcode and widget, or deactivating the plugin, stops it from loading.
 
 == Screenshots ==
 
@@ -86,7 +86,7 @@ The script is required for the subscribe button to work, so there is no setting 
 
 == Changelog ==
 
-= 3.2.1 =
+= 3.3.0 =
 * New: settings screen under Settings > YT Sub Counter for site-wide defaults.
 * New: "YouTube Subscribe" block, for posts, pages and the Site Editor. This replaces the widget on block themes, which have no widget areas, and can sit in a Row alongside the Social Icons block.
 * New: [ytsub] shortcode, for templates and other places blocks are not available.
@@ -121,7 +121,7 @@ The script is required for the subscribe button to work, so there is no setting 
 
 == Upgrade Notice ==
 
-= 3.2.1 =
+= 3.3.0 =
 Adds a settings screen, a "YouTube Subscribe" block and a [ytsub] shortcode, so the button works on block themes, which have no widget areas. Existing widgets keep working.
 
 = 3.1.0 =
