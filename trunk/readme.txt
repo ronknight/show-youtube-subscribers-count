@@ -2,52 +2,91 @@
 Contributors: myndsyn, ronknight
 Tags: youtube, subscriber count, widget, counter, channel
 Requires at least: 5.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.1.1
+Stable tag: 3.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Display your YouTube channel's subscriber count in a widget.
+Display your YouTube channel's subscriber count with a shortcode or widget.
 
 == Description ==
 
-YT Sub Counter adds a widget that displays a YouTube "Subscribe" button with your channel's live subscriber count, powered by the official YouTube subscribe button embed.
+YT Sub Counter displays a YouTube "Subscribe" button with your channel's live subscriber count, powered by the official YouTube subscribe button embed.
 
-Admins can configure:
+You can add the button with the `[ytsub]` shortcode, which works in any theme including block themes, or with the included "Youtube Subscribers" widget if your theme has widget areas.
+
+Site-wide defaults are configured under Settings > YT Sub Counter:
 
 * Channel ID
 * Layout (default or full)
 * Theme (default or dark)
 * Subscriber count visibility (shown or hidden)
 
+Any of these can be overridden per shortcode, for example `[ytsub theme="dark" count="hidden"]`, or per widget.
+
 == Installation ==
 
-1. Upload the plugin files to the `/wp-content/plugins/yt-sub-counter` directory, or install the plugin through the WordPress plugins screen directly.
+1. Upload the plugin files to the `/wp-content/plugins/show-youtube-subscribers-count` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress.
-3. Go to Appearance > Widgets and add the "Youtube Subscribers" widget to a widget area.
-4. Enter your YouTube Channel ID in the widget settings. You can find your Channel ID at https://www.youtube.com/account_advanced
+3. Go to Settings > YT Sub Counter and enter your YouTube Channel ID. You can find your Channel ID at https://www.youtube.com/account_advanced
+4. Add the `[ytsub]` shortcode to any post or page, or add the "Youtube Subscribers" widget if your theme has widget areas.
 
 == Frequently Asked Questions ==
 
-= The widget shows an error =
+= Nothing is displayed =
 
-Make sure you've entered a valid YouTube Channel ID (not a custom URL or handle) in the widget settings.
+Check that a Channel ID is set under Settings > YT Sub Counter, or directly on the shortcode or widget. The button is not rendered when no channel is configured.
+
+= The button shows an error =
+
+Make sure you've entered a valid YouTube Channel ID, not a custom URL or a handle beginning with @. Your Channel ID is the string starting with "UC" shown at https://www.youtube.com/account_advanced
+
+= I can't find Appearance > Widgets =
+
+Block themes, including the recent default WordPress themes, do not have widget areas, so the Widgets screen does not exist for them. Use the `[ytsub]` shortcode instead, which works in every theme. You can add it to a page with the Shortcode block, or place it anywhere in the Site Editor.
+
+= Can I show more than one channel? =
+
+Yes. Set the channel on the shortcode itself, for example `[ytsub channel="UCxxxxxxxxxxxxxxxxxxxxxx"]`. Any shortcode attribute overrides the site-wide setting.
+
+= What shortcode attributes are available? =
+
+`channel`, `layout` (default or full), `theme` (default or dark) and `count` (default or hidden). Anything you omit falls back to the setting saved under Settings > YT Sub Counter.
 
 == External services ==
 
 This plugin relies on Google's YouTube subscribe button embed to render the live subscriber count and "Subscribe" button. This is a third-party/external service provided by Google.
 
-On any front-end page where the widget is displayed, the plugin loads Google's `platform.js` script from `https://apis.google.com/js/platform.js`. Once loaded, that script (running in the visitor's browser, not on our server) connects to YouTube/Google servers to render the subscribe button and fetch the channel's live subscriber count. As with any embedded third-party script, this transmits the visitor's IP address and standard browser/request data (such as the user agent and referring page) to Google, and may set Google cookies, in accordance with Google's own policies.
+While the plugin is active it enqueues Google's `platform.js` script from `https://apis.google.com/js/platform.js` on the front end of your site. Once loaded, that script (running in the visitor's browser, not on your server) connects to YouTube/Google servers to render the subscribe button and fetch the channel's live subscriber count. As with any embedded third-party script, this transmits the visitor's IP address and standard browser/request data (such as the user agent and referring page) to Google, and may set Google cookies, in accordance with Google's own policies.
+
+No data is sent to Google from your server, and the plugin itself does not collect, store or transmit any personal data.
 
 This service is provided by Google LLC:
 * Terms of Service: https://policies.google.com/terms
 * Privacy Policy: https://policies.google.com/privacy
 * YouTube Terms of Service: https://www.youtube.com/t/terms
 
-This script loads on every front-end page where the widget is active; there is currently no setting to disable it, as it is required for the widget's core functionality.
+The script is required for the subscribe button to work, so there is currently no setting to disable it. Deactivating the plugin stops it from loading.
+
+== Screenshots ==
+
+1. The subscribe button with the live subscriber count on the front end.
+2. Site-wide settings under Settings > YT Sub Counter.
+3. The [ytsub] shortcode added to a page in the block editor.
+4. The Youtube Subscribers widget, for themes with widget areas.
 
 == Changelog ==
+
+= 3.2.1 =
+* New: settings screen under Settings > YT Sub Counter for site-wide defaults.
+* New: [ytsub] shortcode, so the button can be used on block themes that have no widget areas.
+* New: Settings link on the plugins screen.
+* Improve: widget options left empty now fall back to the site-wide settings.
+* Fix: option values (default, full, dark, hidden) were passed through translation functions, which could break the button on non-English sites.
+* Harden: channel IDs and select values are validated against an allow list on save and on output.
+* Docs: clarify in this readme that platform.js is enqueued on front-end pages while the plugin is active.
+* Update: tested up to WordPress 7.1.
 
 = 3.1.1 =
 * Fix: "Tested up to" now correctly lists only the major WordPress version.
@@ -70,6 +109,9 @@ This script loads on every front-end page where the widget is active; there is c
 * Initial release.
 
 == Upgrade Notice ==
+
+= 3.2.1 =
+Adds a settings screen and a [ytsub] shortcode so the subscribe button works on block themes, which have no widget areas. Existing widgets keep working.
 
 = 3.1.0 =
 Fixes a stored XSS vulnerability in the widget's front-end output. Upgrade is strongly recommended.

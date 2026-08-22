@@ -2,13 +2,13 @@
 Contributors: myndsyn, Ronknight
 Tags: youtube, counter, subscriber
 Requires at least: 5.0
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.1.1
+Stable tag: 3.2.1
 
 # YoutubeSubscriberCount Plugin/Widget for Wordpress
 
-A customizable widget that allows admins to add a Youtube Button to their Wordpress site. Enables admin to indicate Channel, Layout and Count visibility.
+A customizable Youtube subscribe button for your Wordpress site, showing your channel's live subscriber count. Add it with the `[ytsub]` shortcode or the included widget, and configure Channel, Layout, Theme and Count visibility.
 
 ## Getting Started
 
@@ -37,9 +37,46 @@ Fourth, go to Wordpress Admin Widgets Page, Look for Youtube Subscribers add to 
 
 Fifth, edit widget and change widget settings and save.
 
+## Usage
+
+Set your Channel ID under **Settings > YT Sub Counter**, then add the button with the shortcode:
+
+```
+[ytsub]
+```
+
+Any setting can be overridden per shortcode:
+
+```
+[ytsub channel="UCxxxxxxxxxxxxxxxxxxxxxx" layout="full" theme="dark" count="hidden"]
+```
+
+| Attribute | Values | Default |
+| --- | --- | --- |
+| `channel` | YouTube Channel ID | from settings |
+| `layout` | `default`, `full` | `default` |
+| `theme` | `default`, `dark` | `default` |
+| `count` | `default`, `hidden` | `default` |
+
+The "Youtube Subscribers" widget is still available for themes with widget areas. Block themes have no widget areas, so use the shortcode there.
+
 ## Changelog ##
 
 Project maintained on github at [ronknight/show-youtube-subscribers-count](https://github.com/ronknight/show-youtube-subscribers-count).
+
+### 3.2.1 ###
+
+* New: settings screen under Settings > YT Sub Counter for site-wide defaults
+
+* New: [ytsub] shortcode, so the button works on block themes that have no widget areas
+
+* New: Settings link on the plugins screen
+
+* Improve: widget options left empty fall back to the site-wide settings
+
+* Fix: option values were passed through translation functions, which could break the button on non-English sites
+
+* Harden: channel IDs and select values validated against an allow list on save and on output
 
 ### 3.1.1 ###
 
