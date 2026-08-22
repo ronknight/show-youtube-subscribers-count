@@ -81,8 +81,9 @@ The script is required for the subscribe button to work, so there is no setting 
 
 == Screenshots ==
 
-1. The subscribe button with the live subscriber count on the front end.
-2. The Youtube Subscribers widget, for themes with widget areas.
+1. The subscribe button with its live subscriber count on the front end.
+2. Site-wide defaults under Settings > YT Sub Counter.
+3. The "YouTube Subscribe" block in the editor, with every option set to "Use site default".
 
 == Changelog ==
 
