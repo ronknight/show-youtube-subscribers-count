@@ -1,0 +1,109 @@
+<?php
+/**
+ * The "YouTube Subscribe" block.
+ *
+ * The modern replacement for the widget: it works in post content, in the
+ * Site Editor, and inside a Row next to core's Social Icons, none of which
+ * widget areas can do on a block theme.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+/**
+ * Register the editor script and the block itself.
+ *
+ * Bails quietly on WordPress versions without block support, so the widget
+ * and shortcode keep working there.
+ */
+function ytsub_register_block() {
+    // Registering from a block.json directory needs WP 5.5. The plugin still
+    // supports 5.0, where the shortcode and widget carry on without a block.
+    if ( ! function_exists( 'register_block_type_from_metadata' ) ) {
+        return;
+    }
+
+    $block_dir = plugin_dir_path( YTSUB_PLUGIN_FILE ) . 'blocks/subscribe-button';
+
+    if ( ! file_exists( $block_dir . '/block.json' ) ) {
+        return;
+    }
+
+    wp_register_script(
+        'ytsub-block-editor',
+        plugins_url( 'blocks/subscribe-button/editor.js', YTSUB_PLUGIN_FILE ),
+        array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n' ),
+        YTSUB_VERSION,
+        true
+    );
+
+    $settings = ytsub_get_settings();
+
+    // Lets the editor placeholder show what an empty field falls back to.
+    wp_localize_script(
+        'ytsub-block-editor',
+        'ytsubBlockDefaults',
+        array(
+            'channel'     => $settings['channel'],
+            'layout'      => $settings['layout'],
+            'theme'       => $settings['theme'],
+            'count'       => $settings['count'],
+            'settingsUrl' => admin_url( 'options-general.php?page=ytsub-settings' ),
+        )
+    );
+
+    if ( function_exists( 'wp_set_script_translations' ) ) {
+        wp_set_script_translations( 'ytsub-block-editor', 'show-youtube-subscribers-count' );
+    }
+
+    register_block_type_from_metadata(
+        $block_dir,
+        array(
+            'render_callback' => 'ytsub_block_render',
+        )
+    );
+}
+add_action( 'init', 'ytsub_register_block' );
+
+/**
+ * Render the block on the front end.
+ *
+ * An attribute left empty means "inherit the site setting", which is why
+ * these are checked with empty() rather than isset(). The literal string
+ * "default" is a real YouTube option and must not be treated as unset.
+ *
+ * @param array $attributes Block attributes.
+ * @return string
+ */
+function ytsub_block_render( $attributes ) {
+    if ( ! is_array( $attributes ) ) {
+        $attributes = array();
+    }
+
+    $settings = ytsub_get_settings();
+
+    $button = ytsub_render_button(
+        array(
+            'channel' => ! empty( $attributes['channel'] ) ? $attributes['channel'] : $settings['channel'],
+            'layout'  => ! empty( $attributes['layout'] ) ? $attributes['layout'] : $settings['layout'],
+            'theme'   => ! empty( $attributes['theme'] ) ? $attributes['theme'] : $settings['theme'],
+            'count'   => ! empty( $attributes['count'] ) ? $attributes['count'] : $settings['count'],
+        )
+    );
+
+    if ( '' === $button ) {
+        return '';
+    }
+
+    if ( ! function_exists( 'get_block_wrapper_attributes' ) ) {
+        return $button;
+    }
+
+    // Markup is built and escaped in ytsub_render_button().
+    return sprintf(
+        '<div %1$s>%2$s</div>',
+        get_block_wrapper_attributes(),
+        $button
+    );
+}

@@ -35,6 +35,9 @@ require_once(plugin_dir_path(__FILE__).'includes/ytsub-scripts.php');
 //Shortcode
 require_once(plugin_dir_path(__FILE__).'includes/ytsub-shortcode.php');
 
+//Block
+require_once(plugin_dir_path(__FILE__).'includes/ytsub-block.php');
+
 //Load Class
 require_once(plugin_dir_path(__FILE__).'includes/ytsub-class.php');
 

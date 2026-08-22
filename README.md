@@ -1,6 +1,6 @@
 # YoutubeSubscriberCount Plugin/Widget for Wordpress
 Contributors: myndsyn, Ronknight
-Tags: youtube, counter, subscriber
+Tags: youtube, subscribe button, subscriber count, block, social
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -8,7 +8,7 @@ Stable tag: 3.2.1
 
 # YoutubeSubscriberCount Plugin/Widget for Wordpress
 
-A customizable Youtube subscribe button for your Wordpress site, showing your channel's live subscriber count. Add it with the `[ytsub]` shortcode or the included widget, and configure Channel, Layout, Theme and Count visibility.
+A customizable Youtube subscribe button for your Wordpress site, showing your channel's live subscriber count. Add it with the "YouTube Subscribe" block or the `[ytsub]` shortcode, and configure Channel, Layout, Theme and Count visibility.
 
 ## Getting Started
 
@@ -28,11 +28,23 @@ A valid YouTube Channel ID, which you can get from https://www.youtube.com/accou
 
 4. Go to **Settings > YT Sub Counter** and enter your Channel ID, along with the layout, theme and count defaults you want.
 
-5. Add the `[ytsub]` shortcode to any post or page. On themes that have widget areas, you can instead add the "Youtube Subscribers" widget under Appearance > Widgets.
+5. Edit any post, page or template and add the "YouTube Subscribe" block, or use the `[ytsub]` shortcode.
 
 ## Usage
 
-Set your Channel ID under **Settings > YT Sub Counter**, then add the button with the shortcode:
+Set your Channel ID under **Settings > YT Sub Counter**, then place the button.
+
+### Block
+
+Add the **YouTube Subscribe** block in the editor. Search for it by name, or find it under the Widgets category in the inserter. It works in posts and pages, and in the Site Editor, so it can go in a header, footer or sidebar template.
+
+To show it as one of your social buttons, put it in a Row block next to core's Social Icons block.
+
+Every option on the block starts at "Use site default", meaning the values saved under Settings > YT Sub Counter. Change one on an individual block to override it just there.
+
+### Shortcode
+
+For theme templates and other places blocks are not available:
 
 ```
 [ytsub]
@@ -51,7 +63,9 @@ Any setting can be overridden per shortcode:
 | `theme` | `default`, `dark` | `default` |
 | `count` | `default`, `hidden` | `default` |
 
-The "Youtube Subscribers" widget is still available for themes with widget areas. Block themes have no widget areas, so use the shortcode there.
+### Widget
+
+The "Youtube Subscribers" widget still works and existing widgets keep running, but it is legacy: WordPress has moved on from widget areas, and block themes have none at all. Use the block instead.
 
 ## Changelog ##
 
@@ -61,7 +75,9 @@ Project maintained on github at [ronknight/show-youtube-subscribers-count](https
 
 * New: settings screen under Settings > YT Sub Counter for site-wide defaults
 
-* New: [ytsub] shortcode, so the button works on block themes that have no widget areas
+* New: "YouTube Subscribe" block for posts, pages and the Site Editor, replacing the widget on block themes and able to sit alongside the Social Icons block
+
+* New: [ytsub] shortcode, for templates and other places blocks are not available
 
 * New: Settings link on the plugins screen
 

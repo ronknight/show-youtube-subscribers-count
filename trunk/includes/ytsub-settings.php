@@ -134,15 +134,28 @@ function ytsub_render_settings_page() {
 
         <h2><?php esc_html_e( 'Displaying the button', 'show-youtube-subscribers-count' ); ?></h2>
         <p>
-            <?php esc_html_e( 'Add the subscribe button to any post or page with this shortcode:', 'show-youtube-subscribers-count' ); ?>
+            <?php esc_html_e( 'In the editor, add the "YouTube Subscribe" block wherever you want the button. Search for it by name, or find it under the Widgets category in the block inserter.', 'show-youtube-subscribers-count' ); ?>
+        </p>
+        <p>
+            <?php esc_html_e( 'The block works in posts and pages, and in the Site Editor, so you can place it in a header, footer or sidebar template. To show it alongside your other social links, put it in a Row block next to the Social Icons block.', 'show-youtube-subscribers-count' ); ?>
+        </p>
+        <p>
+            <?php esc_html_e( 'Every option on the block is set to "Use site default" to begin with, which means the settings above. Change any of them on an individual block to override them just there.', 'show-youtube-subscribers-count' ); ?>
+        </p>
+
+        <h3><?php esc_html_e( 'Shortcode', 'show-youtube-subscribers-count' ); ?></h3>
+        <p>
+            <?php esc_html_e( 'Anywhere blocks are not available, such as in a theme template or a text field, use the shortcode:', 'show-youtube-subscribers-count' ); ?>
             <code>[ytsub]</code>
         </p>
         <p>
-            <?php esc_html_e( 'The shortcode uses the settings above. You can override any of them per shortcode, for example:', 'show-youtube-subscribers-count' ); ?>
+            <?php esc_html_e( 'It uses the settings above, and takes the same overrides:', 'show-youtube-subscribers-count' ); ?>
             <code>[ytsub channel="UCxxxxxxxxxxxxxxxxxxxxxx" theme="dark" count="hidden"]</code>
         </p>
+
+        <h3><?php esc_html_e( 'Widget', 'show-youtube-subscribers-count' ); ?></h3>
         <p>
-            <?php esc_html_e( 'A "Youtube Subscribers" widget is also available for themes that support widget areas.', 'show-youtube-subscribers-count' ); ?>
+            <?php esc_html_e( 'The "Youtube Subscribers" widget still works, and existing ones keep running untouched. It is kept only for older themes: block themes have no widget areas, so use the block there instead.', 'show-youtube-subscribers-count' ); ?>
         </p>
     </div>
     <?php

@@ -1,6 +1,6 @@
 === YT Sub Counter ===
 Contributors: myndsyn, ronknight
-Tags: youtube, subscriber count, widget, counter, channel
+Tags: youtube, subscribe button, subscriber count, block, social
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -8,13 +8,13 @@ Stable tag: 3.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Display your YouTube channel's subscriber count with a shortcode or widget.
+Display your YouTube channel's subscriber count with a block or shortcode.
 
 == Description ==
 
 YT Sub Counter displays a YouTube "Subscribe" button with your channel's live subscriber count, powered by the official YouTube subscribe button embed.
 
-You can add the button with the `[ytsub]` shortcode, which works in any theme including block themes, or with the included "Youtube Subscribers" widget if your theme has widget areas.
+Add the button with the "YouTube Subscribe" block in the editor, or with the `[ytsub]` shortcode. The block works in posts, pages and the Site Editor, so you can drop it into a header, footer or sidebar template, or sit it in a Row next to core's Social Icons block as one more social button.
 
 Site-wide defaults are configured under Settings > YT Sub Counter:
 
@@ -23,14 +23,16 @@ Site-wide defaults are configured under Settings > YT Sub Counter:
 * Theme (default or dark)
 * Subscriber count visibility (shown or hidden)
 
-Any of these can be overridden per shortcode, for example `[ytsub theme="dark" count="hidden"]`, or per widget.
+Every option on the block starts at "Use site default" and can be overridden on an individual block, or per shortcode: `[ytsub theme="dark" count="hidden"]`.
+
+The "Youtube Subscribers" widget is still included and existing widgets keep working, but it is legacy. Block themes have no widget areas at all, so the block is the way to place the button there.
 
 == Installation ==
 
 1. Upload the plugin files to the `/wp-content/plugins/show-youtube-subscribers-count` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress.
 3. Go to Settings > YT Sub Counter and enter your YouTube Channel ID. You can find your Channel ID at https://www.youtube.com/account_advanced
-4. Add the `[ytsub]` shortcode to any post or page, or add the "Youtube Subscribers" widget if your theme has widget areas.
+4. Edit any post, page or template and add the "YouTube Subscribe" block, or use the `[ytsub]` shortcode.
 
 == Frequently Asked Questions ==
 
@@ -44,7 +46,15 @@ Make sure you've entered a valid YouTube Channel ID, not a custom URL or a handl
 
 = I can't find Appearance > Widgets =
 
-Block themes, including the recent default WordPress themes, do not have widget areas, so the Widgets screen does not exist for them. Use the `[ytsub]` shortcode instead, which works in every theme. You can add it to a page with the Shortcode block, or place it anywhere in the Site Editor.
+Block themes, including the recent default WordPress themes, do not have widget areas, so the Widgets screen does not exist for them. Use the "YouTube Subscribe" block instead. In the Site Editor you can add it to any template, including headers and footers, which is where a sidebar widget would once have gone.
+
+= How do I show it next to my other social icons? =
+
+Add a Row block, put core's Social Icons block in it, then add the "YouTube Subscribe" block beside them. The Row's alignment controls will line them up. The subscribe button is rendered by YouTube, so it keeps YouTube's own styling rather than inheriting your social icon colours.
+
+= Is the widget going away? =
+
+Existing widgets keep working and there is no plan to remove the widget. It is no longer the recommended way to add the button, because WordPress itself has moved on from widget areas.
 
 = Can I show more than one channel? =
 
@@ -78,7 +88,8 @@ The script is required for the subscribe button to work, so there is no setting 
 
 = 3.2.1 =
 * New: settings screen under Settings > YT Sub Counter for site-wide defaults.
-* New: [ytsub] shortcode, so the button can be used on block themes that have no widget areas.
+* New: "YouTube Subscribe" block, for posts, pages and the Site Editor. This replaces the widget on block themes, which have no widget areas, and can sit in a Row alongside the Social Icons block.
+* New: [ytsub] shortcode, for templates and other places blocks are not available.
 * New: Settings link on the plugins screen.
 * Improve: widget options left empty now fall back to the site-wide settings.
 * Fix: option values (default, full, dark, hidden) were passed through translation functions, which could break the button on non-English sites.
@@ -111,7 +122,7 @@ The script is required for the subscribe button to work, so there is no setting 
 == Upgrade Notice ==
 
 = 3.2.1 =
-Adds a settings screen and a [ytsub] shortcode so the subscribe button works on block themes, which have no widget areas. Existing widgets keep working.
+Adds a settings screen, a "YouTube Subscribe" block and a [ytsub] shortcode, so the button works on block themes, which have no widget areas. Existing widgets keep working.
 
 = 3.1.0 =
 Fixes a stored XSS vulnerability in the widget's front-end output. Upgrade is strongly recommended.
