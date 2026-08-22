@@ -1,14 +1,26 @@
 <?php
-    //Add Scripts
-    function ytsub_add_scripts(){
-        //main css
-        wp_enqueue_style('ytsub-main-style', plugins_url( 'css/style.css', YTSUB_PLUGIN_FILE), array(), YTSUB_VERSION);
-        //main js
-        wp_enqueue_script('ytsub-main-script', plugins_url( 'js/main.js', YTSUB_PLUGIN_FILE), array(), YTSUB_VERSION, true);
+/**
+ * Front-end assets.
+ */
 
-        //YouTube platform.js, needed to render the subscribe button/count. See "External services" in readme.txt.
-        wp_register_script('ytsub-youtube-platform', 'https://apis.google.com/js/platform.js', array(), null, true);
-        wp_enqueue_script('ytsub-youtube-platform');
-    }
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
-    add_action('wp_enqueue_scripts', 'ytsub_add_scripts');
+/**
+ * Register YouTube's platform.js.
+ *
+ * Registered rather than enqueued, so the request to Google is only made on
+ * pages that actually render a subscribe button. ytsub_render_button()
+ * enqueues it. See "External services" in readme.txt.
+ */
+function ytsub_register_scripts() {
+    wp_register_script(
+        'ytsub-youtube-platform',
+        'https://apis.google.com/js/platform.js',
+        array(),
+        null, // Google versions the URL itself; a ?ver= query would be ignored.
+        true
+    );
+}
+add_action( 'wp_enqueue_scripts', 'ytsub_register_scripts' );

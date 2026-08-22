@@ -16,26 +16,19 @@ Download the plugin and extract it inside the wp-content/plugins folder of your 
 
 ### Prerequisites
 
-Indicate a valid Channel ID on Widget options.
-
-
-Invalid Channel ID will cause the plugin to display Error. Get ID from here(https://www.youtube.com/account_advanced)
-
+A valid YouTube Channel ID, which you can get from https://www.youtube.com/account_advanced. It starts with `UC`, and is not the same as your handle or custom URL. An invalid Channel ID makes the button render an error, and no Channel ID at all makes the plugin output nothing.
 
 ### Installing
 
-Here's the step by step instructions on how to install the plugin.
+1. Download a copy of the plugin from the WordPress plugin directory, from GitHub, or from our official website (https://pinoyitsolution.com/portfolio/wordpress-youtube-subscriber-count-plugin/).
 
+2. Extract it into your `wp-content/plugins` folder, or upload the zip through Plugins > Add New > Upload Plugin.
 
-First, download a copy of the plugin from Wordpress plugin directory, Bitbucket or our official website (https://pinoyitsolution.com/portfolio/wordpress-youtube-subscriber-count-plugin/).
+3. Go to the WordPress admin Plugins page, find "YT Sub Counter" and activate it.
 
-Second, extract files on wp-content/plugins folder.
+4. Go to **Settings > YT Sub Counter** and enter your Channel ID, along with the layout, theme and count defaults you want.
 
-Third, go to your Wordpress Admin Plugins Page, find and activate "YT Sub Counter"
-
-Fourth, go to Wordpress Admin Widgets Page, Look for Youtube Subscribers add to a widget area as desired.
-
-Fifth, edit widget and change widget settings and save.
+5. Add the `[ytsub]` shortcode to any post or page. On themes that have widget areas, you can instead add the "Youtube Subscribers" widget under Appearance > Widgets.
 
 ## Usage
 
@@ -77,6 +70,10 @@ Project maintained on github at [ronknight/show-youtube-subscribers-count](https
 * Fix: option values were passed through translation functions, which could break the button on non-English sites
 
 * Harden: channel IDs and select values validated against an allow list on save and on output
+
+* Privacy: Google's platform.js is loaded only on pages that display a subscribe button, instead of on every front-end page
+
+* Remove: an empty stylesheet and a placeholder script that were enqueued on every front-end page
 
 ### 3.1.1 ###
 

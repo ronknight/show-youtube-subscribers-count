@@ -142,6 +142,11 @@ function ytsub_sanitize_settings( $input ) {
  * Returns escaped, ready to echo HTML, or an empty string when no channel
  * is configured so we never emit a button that can only fail.
  *
+ * Enqueues YouTube's platform.js, which is what turns the markup below into
+ * the rendered button. Doing it here rather than on every page load keeps the
+ * request to Google off pages that show no button. platform.js is a footer
+ * script, so enqueuing it this late still works.
+ *
  * @param array $args Display options.
  * @return string
  */
@@ -151,6 +156,8 @@ function ytsub_render_button( $args ) {
     if ( '' === $args['channel'] ) {
         return '';
     }
+
+    wp_enqueue_script( 'ytsub-youtube-platform' );
 
     return sprintf(
         '<div class="g-ytsubscribe" data-channelid="%1$s" data-layout="%2$s" data-theme="%3$s" data-count="%4$s"></div>',

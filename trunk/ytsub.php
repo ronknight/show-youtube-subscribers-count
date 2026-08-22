@@ -27,20 +27,20 @@ if(!defined('YTSUB_VERSION')){
 }
 
 //Shared settings helpers and markup
-require_once(plugin_dir_path(__FILE__).'/includes/ytsub-core.php');
+require_once(plugin_dir_path(__FILE__).'includes/ytsub-core.php');
 
 //Load Scripts
-require_once(plugin_dir_path(__FILE__).'/includes/ytsub-scripts.php');
+require_once(plugin_dir_path(__FILE__).'includes/ytsub-scripts.php');
 
 //Shortcode
-require_once(plugin_dir_path(__FILE__).'/includes/ytsub-shortcode.php');
+require_once(plugin_dir_path(__FILE__).'includes/ytsub-shortcode.php');
 
 //Load Class
-require_once(plugin_dir_path(__FILE__).'/includes/ytsub-class.php');
+require_once(plugin_dir_path(__FILE__).'includes/ytsub-class.php');
 
 //Settings screen. The hooks inside only fire in wp-admin, so this is
 //loaded unconditionally rather than behind is_admin().
-require_once(plugin_dir_path(__FILE__).'/includes/ytsub-settings.php');
+require_once(plugin_dir_path(__FILE__).'includes/ytsub-settings.php');
 
 //Register Widget
 function ytsub_register_widget(){

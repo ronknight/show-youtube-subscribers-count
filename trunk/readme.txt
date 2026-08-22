@@ -58,7 +58,7 @@ Yes. Set the channel on the shortcode itself, for example `[ytsub channel="UCxxx
 
 This plugin relies on Google's YouTube subscribe button embed to render the live subscriber count and "Subscribe" button. This is a third-party/external service provided by Google.
 
-While the plugin is active it enqueues Google's `platform.js` script from `https://apis.google.com/js/platform.js` on the front end of your site. Once loaded, that script (running in the visitor's browser, not on your server) connects to YouTube/Google servers to render the subscribe button and fetch the channel's live subscriber count. As with any embedded third-party script, this transmits the visitor's IP address and standard browser/request data (such as the user agent and referring page) to Google, and may set Google cookies, in accordance with Google's own policies.
+On front-end pages that display a subscribe button, the plugin enqueues Google's `platform.js` script from `https://apis.google.com/js/platform.js`. Pages with no shortcode or widget on them do not load it. Once loaded, that script (running in the visitor's browser, not on your server) connects to YouTube/Google servers to render the subscribe button and fetch the channel's live subscriber count. As with any embedded third-party script, this transmits the visitor's IP address and standard browser/request data (such as the user agent and referring page) to Google, and may set Google cookies, in accordance with Google's own policies.
 
 No data is sent to Google from your server, and the plugin itself does not collect, store or transmit any personal data.
 
@@ -67,14 +67,12 @@ This service is provided by Google LLC:
 * Privacy Policy: https://policies.google.com/privacy
 * YouTube Terms of Service: https://www.youtube.com/t/terms
 
-The script is required for the subscribe button to work, so there is currently no setting to disable it. Deactivating the plugin stops it from loading.
+The script is required for the subscribe button to work, so there is no setting to disable it. Removing the shortcode and widget, or deactivating the plugin, stops it from loading.
 
 == Screenshots ==
 
 1. The subscribe button with the live subscriber count on the front end.
-2. Site-wide settings under Settings > YT Sub Counter.
-3. The [ytsub] shortcode added to a page in the block editor.
-4. The Youtube Subscribers widget, for themes with widget areas.
+2. The Youtube Subscribers widget, for themes with widget areas.
 
 == Changelog ==
 
@@ -85,7 +83,9 @@ The script is required for the subscribe button to work, so there is currently n
 * Improve: widget options left empty now fall back to the site-wide settings.
 * Fix: option values (default, full, dark, hidden) were passed through translation functions, which could break the button on non-English sites.
 * Harden: channel IDs and select values are validated against an allow list on save and on output.
-* Docs: clarify in this readme that platform.js is enqueued on front-end pages while the plugin is active.
+* Privacy: Google's platform.js is now loaded only on pages that actually display a subscribe button, instead of on every front-end page.
+* Remove: an empty stylesheet and a placeholder script that were enqueued on every front-end page.
+* Docs: describe when platform.js is loaded, and correct the screenshot list.
 * Update: tested up to WordPress 7.1.
 
 = 3.1.1 =
