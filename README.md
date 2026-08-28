@@ -4,7 +4,7 @@ Tags: youtube, subscribe button, subscriber count, block, social
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.3.0
+Stable tag: 3.4.0
 
 # YoutubeSubscriberCount Plugin/Widget for Wordpress
 
@@ -70,6 +70,18 @@ The "Youtube Subscribers" widget still works and existing widgets keep running, 
 ## Changelog ##
 
 Project maintained on github at [ronknight/show-youtube-subscribers-count](https://github.com/ronknight/show-youtube-subscribers-count).
+
+### 3.4.0 ###
+
+* Improve: settings screen laid out in cards, with the channel and appearance options separated and the block/shortcode/widget instructions alongside them
+
+* New: a live preview of the subscribe button on the settings screen and on the block canvas, following the layout, theme and count you choose
+
+* New: the block uses the YouTube mark as its icon, a copy button for the shortcode, and help tabs on the settings screen
+
+* Improve: a clear warning when no channel ID is set and nothing will be displayed
+
+* Assets: plugin icon and header image for the plugin directory
 
 ### 3.3.0 ###
 

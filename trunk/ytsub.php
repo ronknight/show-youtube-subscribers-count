@@ -3,7 +3,7 @@
 Plugin Name:  YT Sub Counter
 Plugin URI:   https://www.pinoyitsolution.com
 Description:  Display Youtube Subscriber Count
-Version:      3.3.0
+Version:      3.4.0
 Author:       Ronknight
 Author URI:   https://www.pinoyitsolution.com/portfolio
 License:      GPL2
@@ -23,11 +23,14 @@ if(!defined('YTSUB_PLUGIN_FILE')){
 }
 
 if(!defined('YTSUB_VERSION')){
-    define('YTSUB_VERSION', '3.3.0');
+    define('YTSUB_VERSION', '3.4.0');
 }
 
 //Shared settings helpers and markup
 require_once(plugin_dir_path(__FILE__).'includes/ytsub-core.php');
+
+//Stand-in button drawn in wp-admin
+require_once(plugin_dir_path(__FILE__).'includes/ytsub-preview.php');
 
 //Load Scripts
 require_once(plugin_dir_path(__FILE__).'includes/ytsub-scripts.php');

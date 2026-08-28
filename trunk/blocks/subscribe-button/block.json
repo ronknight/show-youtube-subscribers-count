@@ -34,5 +34,6 @@
 			"default": ""
 		}
 	},
-	"editorScript": "ytsub-block-editor"
+	"editorScript": "ytsub-block-editor",
+	"editorStyle": "ytsub-block-editor"
 }

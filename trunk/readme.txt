@@ -4,7 +4,7 @@ Tags: youtube, subscribe button, subscriber count, block, social
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.3.0
+Stable tag: 3.4.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -82,11 +82,20 @@ The script is required for the subscribe button to work, so there is no setting 
 == Screenshots ==
 
 1. The subscribe button with its live subscriber count on the front end.
-2. Site-wide defaults under Settings > YT Sub Counter.
-3. The "YouTube Subscribe" block in the editor, with every option set to "Use site default".
+2. Site-wide defaults under Settings > YT Sub Counter, with a preview of the button.
+3. The "YouTube Subscribe" block in the editor, previewing the button, with every option set to "Use site default".
 4. The block in a Row alongside the Social Icons block, as one more social button.
 
 == Changelog ==
+
+= 3.4.0 =
+* Improve: the settings screen is laid out in cards, with the channel and appearance options separated and instructions for the block, shortcode and widget alongside them.
+* New: a preview of the subscribe button on the settings screen that updates as you change layout, theme and count.
+* New: the block shows that same preview on the canvas, instead of a grey placeholder box, so it looks like what visitors will see.
+* New: the block uses the YouTube mark as its icon in the inserter and list view.
+* New: copy button for the [ytsub] shortcode, and help tabs on the settings screen.
+* Improve: a warning on the settings screen, and in the block, when no channel ID is set and nothing will be displayed.
+* Assets: plugin icon and header image for the plugin directory.
 
 = 3.3.0 =
 * New: settings screen under Settings > YT Sub Counter for site-wide defaults.

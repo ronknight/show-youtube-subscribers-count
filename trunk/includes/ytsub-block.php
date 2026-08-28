@@ -40,6 +40,15 @@ function ytsub_register_block() {
         true
     );
 
+    // The canvas draws the same stand-in button as the settings screen, so
+    // the editor style is the preview stylesheet plus a few editor-only rules.
+    wp_register_style(
+        'ytsub-block-editor',
+        plugins_url( 'assets/editor.css', YTSUB_PLUGIN_FILE ),
+        array( 'ytsub-preview' ),
+        YTSUB_VERSION
+    );
+
     $settings = ytsub_get_settings();
 
     // Lets the editor placeholder show what an empty field falls back to.
